@@ -47,26 +47,23 @@ public class BookController {
         logger.info("Request to update book with ID: {}", id);
 
         Book updatedBook = bookservice.updatedBook(id, b);
-        if (updatedBook != null) {
+      
             logger.info("Book with ID {} updated successfully", id);
             return new ResponseEntity<>(updatedBook, HttpStatus.OK);
-        } else {
-            logger.warn("Book with ID {} not found for update", id);
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        
+           
         }
-    }
+    
 
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> bookdelete(@PathVariable Long id) {
         logger.info("Request to delete book with ID: {}", id);
 
         String deleteBook = bookservice.deleteBook(id);
-        if (deleteBook != null) {
+     
             logger.info("Book with ID {} deleted successfully", id);
             return new ResponseEntity<>(deleteBook, HttpStatus.OK);
-        } else {
-            logger.warn("Book with ID {} not found for deletion", id);
-            return new ResponseEntity<>("Book not found", HttpStatus.NOT_FOUND);
+       
         }
-    }
+    
 }

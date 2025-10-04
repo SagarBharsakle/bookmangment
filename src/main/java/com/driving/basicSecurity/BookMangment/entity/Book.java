@@ -6,28 +6,34 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
 
 @Entity
 public class Book {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long id; // (Long, auto-generated)ś
+	private String id; // (Long, auto-generated)ś
 
 	private String title; // (String, required, min length 3)
-     
-	
+
 	private String author; // (String, required)
 
 	private double price; // (Double, must be > 0)
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
 	private String publishedDate;
 
-	public long getId() {
+	@PrePersist
+	public void generateBook_Id() {
+		// Generate random 6-digit number or use sequence logic
+		int randomPart = (int) (Math.random() * 900000) + 100000;
+		this.id = "book_id" + randomPart;
+	}
+
+	public String getId() {
 		return id;
 	}
 
-	public void setId(long id) {
+	public void setId(String id) {
 		this.id = id;
 	}
 
